@@ -89,6 +89,12 @@ public sealed class LaunchArgumentsParser
         Description = "Disables browser engine sandboxing."
     };
 
+    private readonly Option<bool> requireGestureForAutoplay = new("-autoplay-require-gesture")
+    {
+        DefaultValueFactory = _ => true,
+        Description = "Set to false to allow playing media without user interaction."
+    };
+
     //Background color
     private readonly Option<string> backgroundColor = new("-background-color")
     {
@@ -188,7 +194,8 @@ public sealed class LaunchArgumentsParser
             communicationLayerName,
             inLocation,
             outLocation,
-            startDelay
+            startDelay,
+            requireGestureForAutoplay
         };
         rootCommand.Description = "Unity Web Browser (UWB) Engine - Dedicated process for rendering with a browser engine.";
         
@@ -217,6 +224,7 @@ public sealed class LaunchArgumentsParser
                 CachePath = result.GetValue(cachePath),
                 PopupAction = result.GetValue(popupAction),
                 NoSandbox = result.GetValue(noSandbox),
+                RequireGestureForAutoplay = result.GetValue(requireGestureForAutoplay),
 
                 BackgroundColor = new Color(result.GetValue(backgroundColor)),
 

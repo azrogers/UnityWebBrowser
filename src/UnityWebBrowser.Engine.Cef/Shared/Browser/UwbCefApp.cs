@@ -17,6 +17,7 @@ public class UwbCefApp : CefApp
     private readonly bool mediaStreamingEnabled;
     private readonly bool noProxyServer;
     private readonly bool remoteDebugging;
+    private readonly bool requireGestureForAutoplay;
     private readonly string[]? remoteDebuggingOrigins;
 
     private UwbCefBrowserProcessHandler browserProcessHandler = null!;
@@ -27,6 +28,7 @@ public class UwbCefApp : CefApp
         noProxyServer = !launchArguments.ProxyEnabled;
         remoteDebugging = launchArguments.RemoteDebugging != 0;
         remoteDebuggingOrigins = launchArguments.RemoteDebuggingAllowedOrigins;
+        requireGestureForAutoplay = launchArguments.RequireGestureForAutoplay;
     }
 
     protected override void OnBeforeCommandLineProcessing(string processType, CefCommandLine commandLine)
@@ -39,6 +41,9 @@ public class UwbCefApp : CefApp
 
         if (remoteDebugging && remoteDebuggingOrigins != null && !commandLine.HasSwitch("--remote-allow-origins"))
             commandLine.AppendSwitch("--remote-allow-origins", string.Join(',', remoteDebuggingOrigins));
+
+        if (requireGestureForAutoplay && !commandLine.HasSwitch("--autoplay-policy"))
+            commandLine.AppendSwitch("--autoplay-policy", "no-user-gesture-required");
 
 #if LINUX || MACOS
         if (!commandLine.HasSwitch("--no-zygote")) commandLine.AppendSwitch("--no-zygote");

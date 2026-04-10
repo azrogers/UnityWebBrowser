@@ -182,6 +182,12 @@ namespace VoltstroStudios.UnityWebBrowser.Core
         public bool noSandbox = false;
 
         /// <summary>
+        ///     Requires user interaction for autoplay
+        /// </summary>
+        [Tooltip("Requires user interaction for autoplay")]
+        public bool requireGestureForAutoplay = true;
+
+        /// <summary>
         ///     Domains to ignore SSL errors on if <see cref="ignoreSslErrors"/> is enabled
         /// </summary>
         [Tooltip("Domains to ignore SSL errors on if ignoreSSLErrors is enabled")]
@@ -456,6 +462,11 @@ namespace VoltstroStudios.UnityWebBrowser.Core
             if (noSandbox)
             {
                 argsBuilder.AppendArgument("no-sandbox", true);
+            }
+
+            if(requireGestureForAutoplay)
+            {
+                argsBuilder.AppendArgument("autoplay-require-gesture", true);
             }
 
             //Final built arguments

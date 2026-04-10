@@ -56,6 +56,11 @@ public class LaunchArguments
     internal bool NoSandbox { get; set; }
 
     /// <summary>
+    ///     Is user interaction required for media to autoplay
+    /// </summary>
+    internal bool RequireGestureForAutoplay { get; set; }
+
+    /// <summary>
     ///     The port to use for remote debugging
     /// </summary>
     public int RemoteDebugging { get; init; }
